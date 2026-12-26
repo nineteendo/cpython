@@ -261,13 +261,13 @@ class JSONEncoder(object):
                 self.skipkeys, _one_shot)
         return _iterencode(o, 0, _writer)
 
-    def writerencode(self, o, fp):
+    def encode_to(self, o, fp):
         """Encode the given object and write each string
         representation to a text file as available.
 
         For example::
 
-            json.JSONEncoder().writerencode(bigobject, mysocket)
+            json.JSONEncoder().encode_to(bigobject, mysocket)
 
         """
         if _one_shot := type(self).iterencode is JSONEncoder.iterencode:

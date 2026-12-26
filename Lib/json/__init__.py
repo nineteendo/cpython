@@ -168,14 +168,14 @@ def dump(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True,
         check_circular and allow_nan and
         cls is None and indent is None and separators is None and
         default is None and not sort_keys and not kw):
-        _default_encoder.writerencode(obj, fp)
+        _default_encoder.encode_to(obj, fp)
     else:
         if cls is None:
             cls = JSONEncoder
         cls(skipkeys=skipkeys, ensure_ascii=ensure_ascii,
             check_circular=check_circular, allow_nan=allow_nan, indent=indent,
             separators=separators,
-            default=default, sort_keys=sort_keys, **kw).writerencode(obj, fp)
+            default=default, sort_keys=sort_keys, **kw).encode_to(obj, fp)
 
 
 def dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True,
